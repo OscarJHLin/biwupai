@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2edf4">
+  <title>比武牌 · 单机试玩</title>
+  <link rel="stylesheet" href="./public/style.css">
+  <link rel="stylesheet" href="./public/duel.css">
+</head>
+<body>
+  <header class="site-header">
+    <span>与电脑对战</span>
+    <a href="https://github.com/OscarJHLin/biwupai#readme">多人开房 / 源码</a>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <script type="module">
+    import { mountDuelBot } from './public/duel.js';
+    mountDuelBot(document.querySelector('#app'));
+  </script>
+</body>
+</html>

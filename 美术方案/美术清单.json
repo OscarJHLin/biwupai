@@ -1,0 +1,492 @@
+{
+  "cards": [
+    {
+      "id": "sword",
+      "name": "轻剑",
+      "group": "blade",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/sword.webp",
+      "width": 800,
+      "height": 1000
+    },
+    {
+      "id": "dagger",
+      "name": "短刀",
+      "group": "blade",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/dagger.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "stiletto",
+      "name": "匕首",
+      "group": "blade",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/stiletto.webp",
+      "width": 800,
+      "height": 1000
+    },
+    {
+      "id": "willow_saber",
+      "name": "柳叶刀",
+      "group": "blade",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/willow_saber.webp",
+      "width": 800,
+      "height": 1000
+    },
+    {
+      "id": "ring_pommel",
+      "name": "环首刀",
+      "group": "blade",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/ring_pommel.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "goose_saber",
+      "name": "雁翎刀",
+      "group": "blade",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/goose_saber.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "bronze_sword",
+      "name": "青铜剑",
+      "group": "blade",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/bronze_sword.webp",
+      "width": 800,
+      "height": 1000
+    },
+    {
+      "id": "yue_sword",
+      "name": "越王剑",
+      "group": "blade",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/yue_sword.webp",
+      "width": 800,
+      "height": 1000
+    },
+    {
+      "id": "waist_saber",
+      "name": "腰刀",
+      "group": "blade",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/waist_saber.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "long_saber",
+      "name": "长刀",
+      "group": "blade",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/long_saber.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "spear",
+      "name": "长枪",
+      "group": "pole",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/spear.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "lance",
+      "name": "马槊",
+      "group": "pole",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/lance.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "bronze_spear",
+      "name": "青铜矛",
+      "group": "pole",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/bronze_spear.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "dagger_axe",
+      "name": "铜戈",
+      "group": "pole",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/dagger_axe.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "halberd",
+      "name": "青铜戟",
+      "group": "pole",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/halberd.webp",
+      "width": 800,
+      "height": 1000
+    },
+    {
+      "id": "iron_spear",
+      "name": "铁矛",
+      "group": "pole",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/iron_spear.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "moon_blade",
+      "name": "偃月刀",
+      "group": "pole",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/moon_blade.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "tang",
+      "name": "镗",
+      "group": "pole",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/tang.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "axe",
+      "name": "战斧",
+      "group": "impact",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/axe.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "bronze_axe",
+      "name": "铜钺",
+      "group": "impact",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/bronze_axe.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "hammer",
+      "name": "铁锤",
+      "group": "impact",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/hammer.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "mace",
+      "name": "铁锏",
+      "group": "impact",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/mace.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "staff",
+      "name": "木棍",
+      "group": "impact",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/staff.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "bow",
+      "name": "弓",
+      "group": "ranged",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/bow.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "horn_bow",
+      "name": "角弓",
+      "group": "ranged",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/horn_bow.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "rider_bow",
+      "name": "骑弓",
+      "group": "ranged",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/rider_bow.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "crossbow",
+      "name": "弩",
+      "group": "ranged",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/crossbow.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "qin_crossbow",
+      "name": "秦弩",
+      "group": "ranged",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/qin_crossbow.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "shield",
+      "name": "盾牌",
+      "group": "shield",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/shield.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "rattan_shield",
+      "name": "藤牌",
+      "group": "shield",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/rattan_shield.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "round_shield",
+      "name": "圆盾",
+      "group": "shield",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/round_shield.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "iron_shield",
+      "name": "铁盾",
+      "group": "shield",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/iron_shield.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "cloth",
+      "name": "布甲",
+      "group": "armor",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/cloth.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "mail",
+      "name": "锁甲",
+      "group": "armor",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/mail.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "plate",
+      "name": "札甲",
+      "group": "armor",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/plate.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "hide_armor",
+      "name": "皮甲",
+      "group": "armor",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/hide_armor.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "helmet",
+      "name": "兜鍪",
+      "group": "armor",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/helmet.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "horse",
+      "name": "快马",
+      "group": "mount",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/horse.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "packhorse",
+      "name": "驮马",
+      "group": "mount",
+      "points": 1,
+      "kind": "equipment",
+      "file": "装备牌/packhorse.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "warhorse",
+      "name": "战马",
+      "group": "mount",
+      "points": 2,
+      "kind": "equipment",
+      "file": "装备牌/warhorse.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "light",
+      "name": "轻击",
+      "group": "action",
+      "kind": "action",
+      "file": "动作牌/light.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "heavy",
+      "name": "重击",
+      "group": "action",
+      "kind": "action",
+      "file": "动作牌/heavy.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "jump",
+      "name": "跳跃",
+      "group": "action",
+      "kind": "action",
+      "file": "动作牌/jump.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "guard",
+      "name": "防守",
+      "group": "action",
+      "kind": "action",
+      "file": "动作牌/guard.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "support",
+      "name": "支援",
+      "group": "special",
+      "kind": "special",
+      "file": "特殊牌/support.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "heal",
+      "name": "治疗",
+      "group": "special",
+      "kind": "special",
+      "file": "特殊牌/heal.webp",
+      "width": 553,
+      "height": 693
+    },
+    {
+      "id": "drum",
+      "name": "擂鼓",
+      "group": "special",
+      "kind": "special",
+      "file": "特殊牌/drum.webp",
+      "width": 800,
+      "height": 1000
+    }
+  ],
+  "extras": [
+    {
+      "name": "牌桌底图",
+      "file": "牌桌素材/牌桌底图.webp"
+    },
+    {
+      "name": "装备牌背",
+      "file": "牌桌素材/装备牌背.webp"
+    },
+    {
+      "name": "动作牌背",
+      "file": "牌桌素材/动作牌背.webp"
+    }
+  ],
+  "concepts": [
+    {
+      "name": "对局-围坐牌桌UI概念",
+      "file": "概念图/对局-围坐牌桌UI概念.png"
+    },
+    {
+      "name": "装备入池-桌面UI概念",
+      "file": "概念图/装备入池-桌面UI概念.png"
+    }
+  ],
+  "missing": []
+}

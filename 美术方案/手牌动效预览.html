@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比武牌 · 手牌动效预览</title>
+<style>
+  :root{color-scheme:dark;font:16px/1.5 "PingFang SC",system-ui,sans-serif;background:#201821;color:#f6e8d3;--paper:#f3dec0;--edge:#9a7455;--red:#a63731}
+  *{box-sizing:border-box} body{margin:0} h1,p{margin:0} button,a{font:inherit;color:inherit}
+  button:focus-visible,a:focus-visible{outline:3px solid #ffcf98;outline-offset:4px}
+  button:disabled{cursor:default} a{text-underline-offset:.2em} img{max-width:100%;display:block}
+  header{max-width:1160px;margin:auto;padding:16px clamp(14px,3vw,30px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  h1{font:700 clamp(1.55rem,3vw,2.5rem)/1.1 "Songti SC",serif}
+  main{max-width:1160px;margin:auto;padding:0 clamp(8px,2.5vw,22px) 24px}
+  .table{position:relative;min-height:clamp(510px,68vh,730px);display:grid;grid-template-rows:auto minmax(156px,1fr) auto;gap:10px;padding:clamp(13px,2.6vw,30px);background:#2c2024 url("牌桌素材/牌桌底图.webp") center/cover;border:1px solid #775a45;border-radius:16px}
+  .seats{display:flex;justify-content:center;gap:clamp(8px,4.5vw,62px)}
+  .seat{min-width:73px;padding:6px 11px;display:grid;justify-items:center;gap:3px;border:1px solid #947250;border-radius:9px;background:#39252a;cursor:pointer;font-size:.84rem}
+  .seat .avatar{width:31px;height:31px;border:1px solid #ad8763;border-radius:50%;display:grid;place-items:center;background:#e8cca5;color:#412529;font-family:"Songti SC",serif;font-size:1rem;font-weight:800}
+  .seat .stats{color:#ead3b6;font-variant-numeric:tabular-nums}
+  .seat:hover:enabled,.seat[aria-pressed="true"]{border-color:#f3ab83;background:#622f2c}
+  .seat.hit{outline:2px solid #df916c;outline-offset:3px}
+  .side{position:absolute;top:39%;left:clamp(10px,5%,58px)}
+  .side.last{left:auto;right:clamp(10px,5%,58px)}
+  .stage{display:grid;justify-items:center;align-content:center;gap:7px;min-width:0}
+  .stage p{text-align:center;font-size:.9rem;font-weight:650}
+  .slot{aspect-ratio:4/5;width:clamp(65px,8vw,94px);border:1px dashed #ab8c6d;border-radius:8px;overflow:hidden;display:grid;place-items:center}
+  .slot img{height:100%;width:100%;object-fit:cover}
+  .slot:empty::before{content:"交锋区";color:#ead3b6;font-size:.75rem}
+  .footer{display:grid;grid-template-columns:1fr minmax(0,4fr) 1fr;align-items:end;gap:8px}
+  .self{font-size:.86rem;color:#ead3b6}
+  .self b{display:block;color:#fff0dc;font-size:1rem}
+  .hand{display:flex;justify-content:center;align-items:end;min-height:clamp(121px,19vw,216px);padding:16px 8px 2px;isolation:isolate}
+  .card{flex:0 1 120px;min-width:0;position:relative;display:grid;grid-template-rows:auto 1fr;width:clamp(50px,12vw,120px);aspect-ratio:4/5;padding:0;overflow:hidden;text-align:center;background:var(--paper);color:#37242a;border:1px solid #d3b088;border-radius:10px;cursor:pointer;transform:translateY(var(--arc)) rotate(var(--angle));transform-origin:center 85%;transition:transform 180ms ease,box-shadow 180ms ease}
+  .card+.card{margin-left:clamp(-25px,-2.7vw,-10px)}
+  .card:nth-child(1){--angle:-12deg;--arc:10px}.card:nth-child(2){--angle:-6deg;--arc:4px}.card:nth-child(3){--angle:0deg;--arc:0px}.card:nth-child(4){--angle:6deg;--arc:4px}.card:nth-child(5){--angle:12deg;--arc:10px}
+  .card img{width:100%;height:100%;min-height:0;object-fit:cover;pointer-events:none}
+  .card span{padding:3px 1px;font:700 clamp(.69rem,1.8vw,1.05rem)/1.2 "Songti SC",serif}
+  .card:focus-visible,.card:hover:enabled{z-index:3;transform:translateY(-7px) rotate(var(--angle))}
+  .card[aria-pressed="true"]{z-index:4;transform:translateY(-14px) rotate(0);box-shadow:0 9px 14px #1a0f13a0}
+  .card.played{visibility:hidden}
+  .primary{min-height:40px;min-width:82px;padding:5px 11px;white-space:nowrap;border:1px solid #e3a278;border-radius:7px;background:#a1362d;font-weight:750;cursor:pointer}
+  .primary:disabled{background:#432829;border-color:#926a56;color:#d8bca6}
+  .flight{z-index:20;position:fixed;border-radius:9px;object-fit:cover;pointer-events:none;box-shadow:0 8px 15px #1a101a85}
+  @media(max-width:600px){.table{min-height:540px}.side,.side.last{position:static}.seats{flex-wrap:wrap;gap:5px}.seat{min-width:49px;padding:5px 7px;font-size:.71rem}.seat .avatar{width:22px;height:22px;font-size:.83rem}.footer{grid-template-columns:1fr 1fr}.hand{grid-row:1;grid-column:1/-1}.primary{justify-self:end}.card{flex-basis:75px}.card+.card{margin-left:-14px}}
+  @media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>手牌动效预览</h1><a href="预览.html">美术预览</a></header>
+<main>
+<section class="table" aria-label="围坐牌桌">
+  <div class="seats" role="group" aria-label="点选攻击目标">
+    <button class="seat side" data-name="阿岚" data-range="近身" aria-pressed="false"><span class="avatar" aria-hidden="true">岚</span>阿岚<span class="stats">生命 28</span></button>
+    <button class="seat" data-name="青禾" data-range="远距" aria-pressed="false"><span class="avatar" aria-hidden="true">禾</span>青禾<span class="stats">生命 30</span></button>
+    <button class="seat" data-name="子墨" data-range="近身" aria-pressed="false"><span class="avatar" aria-hidden="true">墨</span>子墨<span class="stats">生命 24</span></button>
+    <button class="seat" data-name="长安" data-range="远距" aria-pressed="false"><span class="avatar" aria-hidden="true">安</span>长安<span class="stats">生命 30</span></button>
+    <button class="seat side last" data-name="惊鸿" data-range="远距" aria-pressed="false"><span class="avatar" aria-hidden="true">鸿</span>惊鸿<span class="stats">生命 30</span></button>
+  </div>
+  <div class="stage"><p role="status">点选手牌和对手。</p><div class="slot"></div></div>
+  <div class="footer">
+    <div class="self"><b>你 · 生命 30</b>轻剑　布甲</div>
+    <div class="hand" aria-label="扇形手牌">
+      <button class="card" data-name="轻击" aria-pressed="false"><span>轻击</span><img src="动作牌/light.webp" alt=""></button>
+      <button class="card" data-name="重击" aria-pressed="false"><span>重击</span><img src="动作牌/heavy.webp" alt=""></button>
+      <button class="card" data-name="跳跃" aria-pressed="false"><span>跳跃</span><img src="动作牌/jump.webp" alt=""></button>
+      <button class="card" data-name="防守" data-self aria-pressed="false"><span>防守</span><img src="动作牌/guard.webp" alt=""></button>
+      <button class="card" data-name="擂鼓" data-self aria-pressed="false"><span>擂鼓</span><img src="特殊牌/drum.webp" alt=""></button>
+    </div>
+    <button class="primary" disabled>确认出招</button>
+  </div>
+</section>
+</main>
+<script>
+  const cards = [...document.querySelectorAll('.card')];
+  const opponents = [...document.querySelectorAll('.seat')];
+  const submit = document.querySelector('.primary');
+  const status = document.querySelector('[role="status"]');
+  const slot = document.querySelector('.slot');
+  const back = '牌桌素材/动作牌背.webp';
+  let card = null, target = null, phase = 'choose';
+  const motion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches && typeof slot.animate === 'function';
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+  function refresh() {
+    cards.forEach(item => { item.disabled = phase !== 'choose'; item.setAttribute('aria-pressed', item === card); });
+    opponents.forEach(item => { item.disabled = phase !== 'choose'; item.setAttribute('aria-pressed', item === target); });
+    submit.disabled = phase === 'waiting' || (phase === 'choose' && !(card && (target || card.hasAttribute('data-self'))));
+    submit.textContent = phase === 'result' ? '再试一次' : phase === 'waiting' ? '等待揭牌' : '确认出招';
+    if (phase !== 'choose') return;
+    if (card?.hasAttribute('data-self')) status.textContent = card.dataset.name + '对自己生效。';
+    else if (target) status.textContent = '目标 ' + target.dataset.name + ' · ' + target.dataset.range;
+    else status.textContent = card ? '点选一名对手。' : '点选手牌和对手。';
+  }
+
+  async function play() {
+    if (submit.disabled) return;
+    if (phase === 'result') {
+      cards.forEach(item => item.classList.remove('played'));
+      opponents.forEach(item => item.classList.remove('hit'));
+      slot.replaceChildren();
+      card = target = null;
+      phase = 'choose';
+      refresh();
+      cards[0].focus();
+      return;
+    }
+    const self = card.hasAttribute('data-self');
+    const from = card.getBoundingClientRect(), to = slot.getBoundingClientRect();
+    phase = 'waiting';
+    status.textContent = '已扣牌，等其他玩家出招。';
+    refresh();
+    card.classList.add('played');
+    const cover = new Image();
+    cover.src = back;
+    cover.alt = '扣下的动作牌';
+    if (motion()) {
+      const flight = cover.cloneNode();
+      flight.className = 'flight';
+      Object.assign(flight.style,{left: from.x + 'px', top: from.y + 'px', width: from.width + 'px', height: from.height + 'px'});
+      document.body.append(flight);
+      await flight.animate([{transform:'translate(0,0) scale(1)'},
+        {transform:'translate('+(to.x-from.x)+'px,'+(to.y-from.y)+'px) scale('+(to.width/from.width)+')'}],
+        {duration:310,easing:'cubic-bezier(.24,.74,.3,1)'}).finished;
+      flight.remove();
+    }
+    slot.replaceChildren(cover);
+    await delay(640);
+    const face = card.querySelector('img').cloneNode();
+    face.alt = card.dataset.name;
+    slot.replaceChildren(face);
+    if (motion()) {
+      await face.animate([{transform:'rotateY(85deg)'},{transform:'rotateY(0deg)'}],{duration:180,easing:'ease-out'}).finished;
+    }
+    if (!self) target.classList.add('hit');
+    status.textContent = self ? '揭牌 · 你打出' + card.dataset.name : '揭牌 · 对' + target.dataset.name + '打出' + card.dataset.name;
+    phase = 'result';
+    refresh();
+    submit.focus({preventScroll:true});
+  }
+  cards.forEach(item => {
+    item.addEventListener('click', () => { if (phase === 'choose') { card = item; refresh(); } });
+    item.addEventListener('dblclick', () => { if (card === item) void play(); });
+  });
+  opponents.forEach(item => item.addEventListener('click', () => { if (phase === 'choose') { target = item; refresh(); } }));
+  submit.addEventListener('click', () => void play());
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && phase === 'choose') { card = null; refresh(); }
+  });
+</script>
+</body>
+</html>
